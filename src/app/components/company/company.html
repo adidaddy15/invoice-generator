@@ -1,0 +1,50 @@
+<div class="container py-4">
+  @if (company$ | async; as company) {
+  <div class="card mb-4">
+    <div class="card-body">
+      <h2 class="card-title mb-3">{{ company.name }}</h2>
+      <p class="card-text mb-2">{{ company.address }}</p>
+      <p class="card-text">Contact: {{ company.phones.join(', ') }}</p>
+    </div>
+  </div>
+  } @if (!invoiceService.hasItems()) {
+  <div class="card">
+    <div class="card-body text-center">
+      <p class="h5">No items</p>
+    </div>
+  </div>
+  } @else {
+  <div class="card">
+    <div class="card-body">
+      <div class="table-responsive">
+        <table class="table">
+          <thead>
+            <tr>
+              <th>Name</th>
+              <th>Count</th>
+              <th>Price</th>
+              <th class="text-end">Total</th>
+            </tr>
+          </thead>
+          <tbody>
+            @for (item of items; track item.name) {
+            <tr>
+              <td>{{ item.name }}</td>
+              <td>{{ item.count }}</td>
+              <td>{{ item.price | number }}</td>
+              <td class="text-end">{{ item.count * item.price | number }}</td>
+            </tr>
+            }
+          </tbody>
+          <tfoot>
+            <tr>
+              <td colspan="3" class="text-end fw-bold">Total price:</td>
+              <td class="text-end fw-bold">{{ totalPrice() | number }}</td>
+            </tr>
+          </tfoot>
+        </table>
+      </div>
+    </div>
+  </div>
+  }
+</div>

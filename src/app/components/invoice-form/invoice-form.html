@@ -1,0 +1,95 @@
+<form [formGroup]="form" (ngSubmit)="onSubmit()" class="container py-4">
+  <div class="card mb-4">
+    <div class="card-body">
+      <div class="mb-4" formArrayName="items">
+        @if (!items.length) {
+        <p class="px-3 h5">No items</p>
+        } @for (item of items.controls; track $index) {
+        <div class="row px-3 mb-3" style="height: 95px" [formGroupName]="$index">
+          <div class="col-5">
+            <div class="form-group">
+              <label for="name-{{ $index }}" class="form-label">Name</label>
+              <input
+                id="name-{{ $index }}"
+                type="text"
+                class="form-control"
+                [class.is-invalid]="item.get('name')?.touched && item.get('name')?.errors"
+                formControlName="name"
+                placeholder="Item name"
+              />
+              @if (item.get('name')?.touched && item.get('name')?.errors) {
+              <div class="invalid-feedback">
+                @if (item.get('name')?.errors?.['required']) { Name is required } @if
+                (item.get('name')?.errors?.['minlength']) { Name must be at least 3 characters } @if
+                (item.get('name')?.errors?.['maxlength']) { Name cannot exceed 30 characters }
+              </div>
+              }
+            </div>
+          </div>
+
+          <div class="col-2">
+            <div class="form-group">
+              <label for="count-{{ $index }}" class="form-label">Count</label>
+              <input
+                id="count-{{ $index }}"
+                type="number"
+                class="form-control"
+                [class.is-invalid]="item.get('count')?.touched && item.get('count')?.errors"
+                formControlName="count"
+                placeholder="Count"
+              />
+              @if (item.get('count')?.touched && item.get('count')?.errors) {
+              <div class="invalid-feedback">
+                @if (item.get('count')?.errors?.['required']) { Count is required } @if
+                (item.get('count')?.errors?.['min']) { Minimum count is 1 } @if
+                (item.get('count')?.errors?.['max']) { Maximum count is 100 } @if
+                (item.get('count')?.errors?.['pattern']) { Count must be a whole number }
+              </div>
+              }
+            </div>
+          </div>
+
+          <div class="col-3">
+            <div class="form-group">
+              <label for="price-{{ $index }}" class="form-label">Price</label>
+              <input
+                id="price-{{ $index }}"
+                type="number"
+                class="form-control"
+                [class.is-invalid]="item.get('price')?.touched && item.get('price')?.errors"
+                formControlName="price"
+                placeholder="Price"
+              />
+              @if (item.get('price')?.touched && item.get('price')?.errors) {
+              <div class="invalid-feedback">
+                @if (item.get('price')?.errors?.['required']) { Price is required } @if
+                (item.get('price')?.errors?.['min']) { Minimum price is 1 } @if
+                (item.get('price')?.errors?.['max']) { Maximum price is 1,000,000 } @if
+                (item.get('price')?.errors?.['pattern']) { Price must be a whole number }
+              </div>
+              }
+            </div>
+          </div>
+
+          <div class="col-2 d-flex align-items-center">
+            <button
+              type="button"
+              class="btn btn-danger"
+              (click)="removeItem($index)"
+              aria-label="Remove item"
+            >
+              Remove
+            </button>
+          </div>
+        </div>
+        }
+      </div>
+
+      <div class="d-flex gap-2 justify-content-end">
+        <button type="button" class="btn btn-outline-primary" (click)="addItem()">Add Item</button>
+
+        <button type="submit" class="btn btn-primary">Submit</button>
+      </div>
+    </div>
+  </div>
+</form>
